@@ -7,6 +7,7 @@ import { createProfileStore } from './meta/profile/index.js';
 import { createMemoryStorage, openProfileStorage } from './meta/profile/storage.js';
 import { applySandboxProfile } from './modes/sandbox/ui.js';
 import { openMapgenPage } from './ui/mapgen.js';
+import { openEcoGallery } from './modes/eco/gallery.js';
 import { uiDemoMode } from './ui/demo.js';
 import { warmUp } from './game/warmup.js';
 import { civModeDef } from './modes/civ/index.js';
@@ -34,6 +35,7 @@ function warmRender() { for (let k = 0; k < 3; k++) renderFrame(performance.now(
 
 async function main() {
   if (QS.get('dev') === '1' && QS.get('mapgen') === '1') { openMapgenPage(); return; }
+  if (QS.has('ecogallery')) { openEcoGallery(); return; }
   const { screens, hud, launch, ready } = uiApplication();
   // 在同步热身前给浏览器一次实际绘制进度的机会。
   const stage = async (n, label) => {
